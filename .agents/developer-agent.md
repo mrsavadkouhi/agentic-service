@@ -18,6 +18,10 @@ tool-independent playbook, not a new runtime agent or privileged connector.
    evidence for related incidents. Mixed work starts with diagnosis.
 4. Inspect actual application/configuration/tests and existing working-tree
    changes. Keep unrelated changes and historical records intact.
+5. Read the [agentic services and integration guide](architecture/agentic-services.md)
+   before changing subservices, agents, or ServiceDesk/Mirza/Mattermost boundaries.
+   Maintain its diagrams and implementation status with affected changes; target
+   flows do not authorize native writers or activation.
 
 ## Implementation boundaries
 

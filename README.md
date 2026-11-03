@@ -5,6 +5,12 @@ approved Mirza jobs. The confirmed behavior is in [plan.md](plan.md), the
 [decision register](docs/step-1-decisions.md), and the
 [service ownership catalog](docs/service-ownership.md).
 
+The [agentic services and integration guide](.agents/architecture/agentic-services.md)
+explains every runtime component and AI agent, with diagrams for current and
+intended ServiceDesk, Mirza and Mattermost interactions, approvals, fulfillment,
+private delivery and lifecycle recovery. It distinguishes implemented reads and
+simulation from native integration work still required.
+
 Steps 2–3 provide the local runtime, authenticated normalized intake, closed ticket
 contracts, deterministic policy gates, durable Temporal execution, action/audit
 records and daily reminder intents. See [Step 3 execution](docs/step-3-execution.md).

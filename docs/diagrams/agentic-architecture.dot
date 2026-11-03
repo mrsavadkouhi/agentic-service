@@ -1,0 +1,104 @@
+// Render from repository root: dot -Tpng docs/diagrams/agentic-architecture.dot -o docs/diagrams/agentic-architecture.png
+digraph agentic_architecture {
+  graph [rankdir=TB, newrank=true, bgcolor="white", pad=0.45, nodesep=0.5, ranksep=0.82,
+    splines=polyline, compound=true, fontname="DejaVu Sans", fontsize=12,
+    dpi=150, labelloc=t, labeljust=l,
+    label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="14">
+      <TR><TD BGCOLOR="#12243A" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="27"><B>Agentic | ICT Workflow Architecture</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#41556D">Temporal orchestration, bounded AI observation and explicit authority boundaries<BR ALIGN="LEFT"/>2026-11-03 | agentic-service HEAD e6cb16d + working-tree documentation<BR ALIGN="LEFT"/>Repository-source baseline only. No production inspection or deployment verification.</FONT></TD></TR>
+    </TABLE>>];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#B6C8DA",
+    fontname="DejaVu Sans", fontsize=12, fontcolor="#18334D", margin="0.19,0.14", penwidth=1.2];
+  edge [color="#5B7792", fontname="DejaVu Sans", fontsize=10, fontcolor="#41556D", arrowsize=0.7, penwidth=1.2];
+
+  operator [label="Authenticated operator\nContext, observation, review + recovery"];
+  producer [label="Trusted normalized producer\nTicketEvent + separate intake bearer\nNo native webhook / chat enrollment"];
+  subgraph cluster_runtime {
+    label="01  IMPLEMENTED LOCAL RUNTIME | one application image, separate process roles";
+    style="rounded,filled"; color="#BACDE0"; fillcolor="#EFF5FB"; fontcolor="#254F77"; margin=24;
+    api [label="api | FastAPI\nLoopback :18080 -> :8080\nContracts, auth, persisted intake + outbox\nContext endpoints read directly", fillcolor="#DDEDFB", color="#5489B5"];
+    temporal [label="temporal :7233 | namespace agentic\nWorkflow owner: history, signals, retries\nHuman waits, reminder intents + expiry timers\nLoopback host port :17233", fillcolor="#DDEDFB", color="#5489B5"];
+    dispatch [label="dispatch-worker\nQueue: agentic-dispatch\nPoll / classify / group preflight\nI/O runs in activities"];
+    mirzaworker [label="mirza-worker\nQueue: agentic-mirza\nExtract / exact-scope review\nSynthetic fulfillment + lifecycle activities"];
+    {rank=same; dispatch; mirzaworker;}
+    api -> temporal [label="start / wake / signal\ntransactional outbox"];
+    temporal -> dispatch [label="workflow + activity tasks"];
+    temporal -> mirzaworker [label="workflow + activity tasks"];
+
+    subgraph cluster_modules {
+      label="LOGICAL MODULES | in API / workers, not separate containers";
+      style="rounded,filled"; color="#9ECFCB"; fillcolor="#F0F9F8"; fontcolor="#17665F"; margin=18;
+      reads [label="Optional read connectors\nBounded paths, explicit typed blockers\nServiceDesk / directory / Mirza / indexes"];
+      agents [label="PydanticAI observation agents\nticket_classifier + mirza_extractor\nScoped catalog tools; typed proposals\nNo privileged tools / approval authority"];
+      policy [label="Deterministic policies + reviews\nScope / lifecycle / assignment exclusions\nExact terms + original reviewer / DWE pins\nPreflight and reviews remain unauthorized"];
+      simulation [label="SYNTHETIC ONLY | opt-in Steps 8-9\nEight-job fixture fulfillment + recovery\nOwnership claims + conditional expiry\nPrivate cipher / owner-delivery boundary", fillcolor="#FFF5DD", color="#C5A052"];
+    }
+    dispatch -> reads [label="optional poll / context"];
+    mirzaworker -> reads [label="optional context"];
+    dispatch -> agents [label="classify"];
+    mirzaworker -> agents [label="extract"];
+    agents -> policy [label="sanitized proposals\nauthorized: false"];
+    dispatch -> policy [label="group preflight"];
+    mirzaworker -> policy [label="Mirza policy review"];
+    mirzaworker -> simulation [label="fixture workflows only"];
+
+    subgraph cluster_db {
+      label="postgres :5432 | single local server + volume | loopback host :15432";
+      style="rounded,filled"; color="#C1D0DF"; fillcolor="#FFFFFF"; fontcolor="#41556D"; margin=16;
+      appdb [shape=cylinder, label="Application DB: agentic\nEvents, outbox, projections + audit\nObservations / reviews / call reservations\nIsolated synthetic tables + receipts"];
+      history [shape=cylinder, label="Temporal databases\ntemporal + temporal_visibility\nSeparate credentials; bounded SQL pools"];
+      {rank=same; appdb; history;}
+    }
+    migrate [label="migrate | one-shot Alembic\nMust succeed before API + worker startup"];
+    api -> appdb [label="events / reads / reviews"];
+    temporal -> history [label="durable execution state"];
+    dispatch -> appdb [label="receipts + heartbeat"];
+    mirzaworker -> appdb [label="receipts + heartbeat"];
+    simulation -> appdb [label="fixture state only"];
+    migrate -> appdb [label="schema upgrade"];
+  }
+  operator -> api [label="operator bearer"];
+  producer -> api [label="POST /v1/events"];
+
+  subgraph cluster_integrations {
+    label="02  EXTERNAL READS + MIRZA INFERENCE | optional configuration, separate credentials";
+    style="rounded,filled"; color="#9ECFCB"; fillcolor="#F0F9F8"; fontcolor="#17665F"; margin=22;
+    desk [label="ServiceDesk Plus\nTickets, groups, approvals, notes + history\nReads do not prove native ordering"];
+    directory [label="Directory + process indexes\nExact identity / department\nOnboarding / offboarding exclusion evidence"];
+    mm [label="Mattermost | API context reads only\nVerify bot + exact-email recipient\nNo native message delivery"];
+    subgraph cluster_mirza {
+      label="MIRZA BOUNDARY | jam-ai-service";
+      style="rounded,filled"; color="#BACDE0"; fillcolor="#EFF5FB"; fontcolor="#254F77"; margin=16;
+      inference [label="LiteLLM OpenAI-compatible endpoint\nlocal-qwen3.8 ONLY -> local model server\nDedicated budgeted inference credential\nInference default OFF; no online fallback"];
+      inventory [label="Mirza administrative inventory reads\nUsers / teams / keys / models\nRead credential separate from inference"];
+    }
+  }
+  reads -> desk [label="optional read"];
+  reads -> directory [label="optional read"];
+  reads -> inventory [label="optional read"];
+  api -> reads [label="operator context", constraint=false];
+  api -> mm [label="optional bot / recipient read", constraint=false];
+  agents -> inference [label="enabled inference only", penwidth=2, color="#297E98"];
+  history -> desk [style=invis, minlen=2];
+  {rank=same; desk; directory; mm; inventory; inference;}
+
+  subgraph cluster_target {
+    label="03  TARGET NATIVE EFFECTS | NOT IMPLEMENTED / NOT ENABLED";
+    style="rounded,dashed,filled"; color="#C5A052"; fillcolor="#FFFAED"; fontcolor="#8A641B"; margin=22;
+    gates [label="Missing native contracts / rollout gates\nTrusted intake + approval / exact-term authority\nAtomic ticket revision / technician protection\nIdempotent effects + cooperating provenance", color="#C5A052"];
+    ticketwrite [label="TARGET: ServiceDesk effects\nGroup-only move, holds + resolution\nPreserve technician + template", color="#C5A052"];
+    mirzawrite [label="TARGET: narrow Mirza admin API\nApproved eight-job allowlist\nKeys / grants / budgets / reasoning\nNo direct Mirza DB writes", color="#C5A052"];
+    delivery [label="TARGET: Mattermost private delivery\nOwner-only key + user/staff results\nIndependent receipts + daily reminders", color="#C5A052"];
+    {rank=same; ticketwrite; mirzawrite; delivery;}
+    gates -> ticketwrite [style=dashed, color="#B68A3A", label="future"];
+    gates -> mirzawrite [style=dashed, color="#B68A3A", label="future"];
+    gates -> delivery [style=dashed, color="#B68A3A", label="future"];
+  }
+  policy -> gates [style=dashed, color="#B68A3A", label="target only; reviews cannot authorize execution"];
+  inference -> gates [style=invis, minlen=2];
+  caveats [shape=note, style=filled, fillcolor="#F8FAFC", color="#CBD5E1", fontsize=11,
+    label="READING NOTES\lSolid = implemented source path; dashed amber = future native effect.\lAmber fixture module is network-free simulation, not a native writer.\lPolling + inference default OFF; both workflow modes default observe.\lAPI external_write_capabilities = []; no Mirza chat tool or Mattermost command bot.\lContext completeness is not verified approval; uncertain evidence remains blocked.\lTemporal owns execution; projections do not resume it. Shared DB is a failure boundary.\l"];
+  sources [shape=plain, fontsize=10, fontcolor="#61758B", label="Source map: compose.yaml | app/{api,worker,settings,agents,workflows,activities,connectors,policies,storage} | migrations/\nAuthority: AGENTS.md | plan.md | docs/step-1-decisions.md | .agents/architecture/agentic-services.md\nEditable source: docs/diagrams/agentic-architecture.dot | Render: dot -Tpng <source.dot> -o <output.png>"];
+  ticketwrite -> caveats [style=invis];
+  caveats -> sources [style=invis];
+}

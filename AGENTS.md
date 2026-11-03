@@ -4,6 +4,9 @@ Start with [.agents/README.md](.agents/README.md) and the
 [architecture overview](.agents/architecture/overview.md). These canonical,
 tool-independent playbooks supplement the repository instructions below; they
 do not change scope, approval authority, write restrictions or commit policy.
+For work on subservices or integrations, both roles must also read the detailed
+[agentic services and integration guide](.agents/architecture/agentic-services.md),
+which separates current implementation from target ServiceDesk/Mirza/Mattermost flows.
 
 - Reports, errors, logs and deployed-state questions follow the
   [diagnostic agent](.agents/diagnostic-agent.md). Update its embedded `AGT-0NN`

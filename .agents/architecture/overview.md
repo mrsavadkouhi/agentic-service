@@ -6,6 +6,11 @@ fresh node observation, runtime check or inference was performed for this baseli
 
 ## Request flow
 
+For component responsibilities and current versus intended integration behavior,
+read the [agentic services and integration guide](agentic-services.md). It covers
+ServiceDesk, Mirza and Mattermost with detailed flow/sequence diagrams and is
+shared required context for the developer and diagnostic roles.
+
 The service covers Helpdesk group correction and the eight approved Mirza jobs.
 The [plan](../../plan.md) and [decision register](../../docs/step-1-decisions.md)
 define scope; implemented observation and synthetic execution do not enable live

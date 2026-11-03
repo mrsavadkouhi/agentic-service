@@ -21,6 +21,10 @@ existing records when consolidating; inspect and link rather than deleting them.
 ## Architecture and decisions
 
 - [Architecture overview](architecture/overview.md)
+- [Detailed agentic services and integration guide](architecture/agentic-services.md):
+  runtime subservices, AI agents, current and target ServiceDesk/Mirza/Mattermost
+  flows, approval, private delivery, reminders and lifecycle diagrams. Required
+  context for both roles when working on these boundaries.
 - [Cross-file facts and authority boundaries](architecture/cross-file-facts.md)
 - [Decision index](decisions/README.md), linking authoritative existing decisions
 - [Developer changelog](records/developer-changelog.md)

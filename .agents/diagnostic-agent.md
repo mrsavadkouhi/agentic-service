@@ -16,6 +16,10 @@ Read [root instructions](../AGENTS.md), the [shared index](README.md),
 [decision index](decisions/README.md) and related
 [development records](records/developer-changelog.md). Check the ledger before
 investigating a known symptom; verify a match rather than assuming recurrence.
+Read the [agentic services and integration guide](architecture/agentic-services.md)
+for component responsibilities and ServiceDesk/Mirza/Mattermost paths. Distinguish
+observation, policy preview, fixture execution and target native effects before
+attributing a symptom to an integration.
 
 ## Boundaries
 

@@ -36,3 +36,62 @@ related decisions/incidents, deployment status and next actions factual and date
 - Next actions: none for this setup. Current runtime facts, installed permissions
   and native execution authority remain unverified; this documentation request
   authorizes no follow-up runtime checks or activation.
+
+## DEV-002: 2026-11-03 Detailed Service and Integration Architecture
+
+- Request: fully describe agentic subservices and current/intended Mirza,
+  Mattermost and ServiceDesk interactions, with diagrams and agent references.
+- Scope: add `.agents/architecture/agentic-services.md`; link it from root
+  instructions, README, shared index, architecture overview and both role
+  playbooks. Companion Mirza guidance links to this canonical service-owned guide.
+- Evidence: local Compose, worker/API/connector/agent/workflow implementation,
+  root authority, plan, decision register, service ownership, department mapping
+  and Step 4-9 guides. Initial agentic working tree was clean; pre-existing Mirza
+  documentation edits were preserved. No secrets or private ticket data inspected.
+- Outcome: nine Mermaid diagrams explain system context, runtime topology,
+  normalized intake, AI observation, group correction, Mirza scopes, approvals,
+  target fulfillment and synthetic lifecycle. Tables describe all eight jobs,
+  connectors, endpoints, credentials, privacy, reminders, recovery and remaining
+  native activation gates. Current reads/previews/simulation are distinct from
+  future writes and unverified deployment; no scope/authority decisions changed.
+- Checks: 194 local Markdown targets/anchors and code fences checked across 13
+  affected documents in both repositories; diagram types/delimiters checked.
+  Independent source-accuracy review reported no findings.
+  `git diff --check` passes in both repositories. Diagrams reviewed as source;
+  no Mermaid renderer installed. Application tests unnecessary for docs-only work.
+- Related: existing ADR-0001 and Step 1-9 decisions; no new ADR or incident status
+  because this records existing contracts rather than changing system behavior.
+- Deployment: local documentation only; no runtime/model calls, SSH, credential
+  changes, native effects, commits, pushes or deployment.
+- Next actions: maintain guide/diagrams with implementation changes; native
+  authority, concurrency, writer, delivery and rollout gates remain open.
+
+## DEV-003: 2026-11-03 Render Detailed Agentic Architecture PNG
+
+- Request/scope: produce a service/subservice PNG and editable Graphviz source
+  for the ecosystem architecture task; preserve the existing DEV-002 and guide
+  edits. This entry records only this worker's diagram work.
+- Changes: added `docs/diagrams/agentic-architecture.dot` and its PNG; linked
+  both from the existing service guide with the repository-root rebuild command.
+  Navy title, blue runtime, teal logical/external modules and amber synthetic/
+  future paths distinguish source implementation from native execution targets.
+- Evidence: HEAD `e6cb16d` plus existing working-tree documentation; root/shared
+  guidance, developer playbook, architecture/facts/decisions, plan, Compose,
+  worker registration and connector factory. No deployed state was inspected.
+- Outcome: map includes API, Temporal, two queues/workers, migrations, app and
+  Temporal databases on shared PostgreSQL, PydanticAI, policy review, synthetic
+  lifecycle and external reads. Mirza-only local inference/default-off gates,
+  API-only Mattermost reads, absent native writers and missing authority are
+  explicit. No new architecture decision or incident was introduced.
+- Checks: Graphviz rendered without warnings; Pillow identified PNG signature,
+  verified chunks and confirmed 4301 x 4293 dimensions; rendered image visually
+  reviewed. `git diff --check` passed. No application tests needed for image/docs
+  only; no runtime, model calls, credentials or native effects accessed.
+- Rebuild: `dot -Tpng docs/diagrams/agentic-architecture.dot -o docs/diagrams/agentic-architecture.png`.
+  System `dot` was absent; used the parent's isolated `/tmp/kilo/graphviz` binary
+  with `LD_LIBRARY_PATH` pointing to its `usr/lib/x86_64-linux-gnu` and `GVBINDIR`
+  to that directory's `graphviz` plugins. No system installation was performed.
+- Deployment: local uncommitted edits; no commit, push or deployment by this
+  worker. Parent owns review and the user-requested commit/push.
+- Next actions: parent integrates exact nodes/edges into the ecosystem map;
+  keep source and PNG synchronized. Native authority and rollout gates remain.
