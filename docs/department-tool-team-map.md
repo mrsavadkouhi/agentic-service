@@ -2,7 +2,16 @@
 
 Inspection and operator decisions: 2026-10-06 (Asia/Tehran), through SSH to `mirza-ha1`.
 
-**Agent execution remains inactive. All 30 mapped department entries are operator-verified; 42 unspecified entries use ticket-specific clarification.**
+**Agent execution remains inactive. All 32 mapped department entries are operator-verified; 42 unspecified entries use ticket-specific clarification.**
+
+2026-11-24 revisions (`reviewed-2026-11-24-2`): the operator created
+`Marketplace-Tool` and moved the Marketplace keys into it. `Tech - Marketplace`
+now maps there instead of `Tech-Tool`, and the live `Tech & Product -
+Marketplace` department is added with the same destination. The operator also
+mapped `Tapsi Box - Marketplace` to `TapsiBox-Tool`. `Growth-Tool` was
+deleted on 2026-11-17; its 11 Growth entries remain unchanged and therefore
+resolve to clarification (`mapped_tool_team_absent_or_invalid`); by operator
+decision they stay that way and each ticket is asked.
 
 The initial inventory contained 92 teams: 12 Tool and 80 non-Tool. The explicitly requested merge moved one existing key and one source-only member from TapsiCloud-Tool into Cloud-Tool, then removed the empty source. The refreshed inventory contains 91 teams: 11 Tool and 80 non-Tool. Read-back verified preserved key owner, models, budget, expiry and metadata, unchanged non-Tool UI memberships, and Cloud's existing model/reasoning policies and 220/1d budget.
 
@@ -10,14 +19,14 @@ The initial inventory contained 92 teams: 12 Tool and 80 non-Tool. The explicitl
 
 All 72 department strings from the deployed department catalog match one live non-Tool team after case-insensitive comparison and outer-whitespace stripping. Internal spacing is preserved. The catalog has not been revalidated against live AD. Only team IDs, aliases and kinds were retained in these inventories; no keys, memberships or user emails are included.
 
-The map contains 30 approved entries and 42 unspecified entries. All proposed destinations have been verified by the operator; unspecified mappings remain ticket-specific.
+The map contains 32 approved entries and 42 unspecified entries. All proposed destinations have been verified by the operator; unspecified mappings remain ticket-specific.
 
 ## Approved mappings
 
 | Department(s) | Existing Tool team | Entries |
 |---|---|---|
 | `Tech & Product - Cloud` | `Cloud-Tool` | 1 |
-| All eight `Tapsi Box - …` departments, including Executive Management | `TapsiBox-Tool` | 8 |
+| All nine `Tapsi Box - …` departments, including Executive Management and Marketplace | `TapsiBox-Tool` | 9 |
 
 `TapsiBox-Manager-Tool` remains manual for access upgrades and provisioning. A department name never automatically selects it. `Admin-Tool` and `Platform-Tool` are also not implicit defaults.
 
@@ -30,7 +39,8 @@ The map contains 30 approved entries and 42 unspecified entries. All proposed de
 | `Growth`; `Growth - Call Center`; `Growth - Creative`; `Growth - Executive Assistant`; `Growth - Growth`; `Growth - Growth Planning`; `Growth - Marketing`; `Growth - Operations`; `Growth - OPEX`; `Growth - OPS`; `Growth - Planning` | `Growth-Tool` | 11 |
 | `Tech & Product - Integration` | `Integration-Tool` | 1 |
 | `Tech & Product - One` | `One-Tool` | 1 |
-| `Tech - Journey`; `Tech - Marketplace`; `Tech - Support`; `Tech - Tech`; `Tech & Product`; `Tech & Product - Tech & Product` | `Tech-Tool` | 6 |
+| `Tech - Journey`; `Tech - Support`; `Tech - Tech`; `Tech & Product`; `Tech & Product - Tech & Product` | `Tech-Tool` | 5 |
+| `Tech - Marketplace`; `Tech & Product - Marketplace` | `Marketplace-Tool` | 2 |
 
 ## Full department review
 
@@ -90,6 +100,7 @@ The map contains 30 approved entries and 42 unspecified entries. All proposed de
 | `Tapsi Box - Design` | `TapsiBox-Tool` | approved |
 | `Tapsi Box - Executive Management` | `TapsiBox-Tool` | approved |
 | `Tapsi Box - HR` | `TapsiBox-Tool` | approved |
+| `Tapsi Box - Marketplace` | `TapsiBox-Tool` | approved |
 | `Tapsi Box - Operations` | `TapsiBox-Tool` | approved |
 | `Tapsi Box - OPS` | `TapsiBox-Tool` | approved |
 | `Tapsi Box - Product` | `TapsiBox-Tool` | approved |
@@ -98,7 +109,7 @@ The map contains 30 approved entries and 42 unspecified entries. All proposed de
 | `Tapsi Market - Operations & Logistics` | Unspecified; obtain ticket-specific mapping | unmapped |
 | `Tapsi Market - Tech & Product` | Unspecified; obtain ticket-specific mapping | unmapped |
 | `Tech - Journey` | `Tech-Tool` | approved |
-| `Tech - Marketplace` | `Tech-Tool` | approved |
+| `Tech - Marketplace` | `Marketplace-Tool` | approved |
 | `Tech - Support` | `Tech-Tool` | approved |
 | `Tech - Tech` | `Tech-Tool` | approved |
 | `Tech & Product` | `Tech-Tool` | approved |
@@ -106,6 +117,7 @@ The map contains 30 approved entries and 42 unspecified entries. All proposed de
 | `Tech & Product - Cloud` | `Cloud-Tool` | approved |
 | `Tech & Product - Foundation` | `Foundation-Tool` | approved |
 | `Tech & Product - Integration` | `Integration-Tool` | approved |
+| `Tech & Product - Marketplace` | `Marketplace-Tool` | approved |
 | `Tech & Product - One` | `One-Tool` | approved |
 | `Tech & Product - Tech & Product` | `Tech-Tool` | approved |
 

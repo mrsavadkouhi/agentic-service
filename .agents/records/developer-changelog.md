@@ -95,3 +95,24 @@ related decisions/incidents, deployment status and next actions factual and date
   worker. Parent owns review and the user-requested commit/push.
 - Next actions: parent integrates exact nodes/edges into the ecosystem map;
   keep source and PNG synchronized. Native authority and rollout gates remain.
+
+## DEV-004: 2026-11-24 Map Marketplace Departments to Marketplace-Tool
+
+- Request/scope: operator asked to update the department-to-Tool-team map after
+  creating `Marketplace-Tool` (`446ccf73-9c10-4d97-89f3-c49248400412`) in Mirza
+  and moving the Marketplace keys there (jam-ai-service DEV-172).
+- Changes: `Tech - Marketplace` now targets Marketplace-Tool instead of
+  Tech-Tool; added the live `Tech & Product - Marketplace` department
+  (`bb291389-d9af-4b3b-bce4-4c1c1aafe415`) with the same target. Policy version
+  `reviewed-2026-11-24-1`, 31 approved entries; Markdown summary updated.
+- Not changed: the 11 Growth entries still name the deleted Growth-Tool and
+  resolve to clarification; `Tapsi Box - Marketplace` is not catalogued. Both
+  need an operator decision. Map remains inactive and not production-authorized.
+- Checks: `DepartmentMap` loads 31 approved entries and resolves both
+  Marketplace departments to the new team; unit suite 563 passed;
+  `git diff --check` clean. Local uncommitted edits; no deployment.
+- Follow-up 2026-11-24 12:39 UTC: operator mapped `Tapsi Box - Marketplace`
+  (`ad6cc8a2-1eb8-4113-9b1d-d798681eb77c`) to TapsiBox-Tool; IDs verified live
+  on ha1. Version `reviewed-2026-11-24-2`, 32 approved entries. Operator chose
+  to leave the Growth entries and every unmapped department to per-ticket
+  clarification; they were not edited.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy_version": "reviewed-2026-10-06-3",
+  "policy_version": "reviewed-2026-11-24-2",
   "status": "operator_verified_mapping_policy",
   "active": false,
   "production_authorization": false,
@@ -692,6 +692,22 @@
       }
     },
     {
+      "department": "Tapsi Box - Marketplace",
+      "non_tool_team_id": "ad6cc8a2-1eb8-4113-9b1d-d798681eb77c",
+      "non_tool_team_alias": "Tapsi Box - Marketplace",
+      "review_state": "approved",
+      "approved": true,
+      "proposed_tool_team": null,
+      "candidate_tool_teams": [],
+      "basis": "Explicit operator instruction on 2026-11-24: Tapsi Box - Marketplace maps to TapsiBox-Tool",
+      "on_unapproved_or_unmapped": "on_hold_then_ticket_note_mapping_or_explicit_tool_team_creation",
+      "approved_tool_team": {
+        "team_id": "df1cb38f-0c38-4fc0-a7bc-8ef35afb86fe",
+        "team_alias": "TapsiBox-Tool",
+        "kind": "tool"
+      }
+    },
+    {
       "department": "Tapsi Box - Operations",
       "non_tool_team_id": "2b96fcb6-84ad-4346-ae4b-b173c8f84083",
       "non_tool_team_alias": "Tapsi Box - Operations",
@@ -812,11 +828,11 @@
       "approved": true,
       "proposed_tool_team": null,
       "candidate_tool_teams": [],
-      "basis": "Tech organization name suggests shared Tool team; proposed only; explicitly verified by operator on 2026-10-06",
+      "basis": "Operator created Marketplace-Tool and moved Marketplace keys into it on 2026-11-24",
       "on_unapproved_or_unmapped": "on_hold_then_ticket_note_mapping_or_explicit_tool_team_creation",
       "approved_tool_team": {
-        "team_id": "e6c280f0-c8ee-43b8-b2a6-51af50b2a43b",
-        "team_alias": "Tech-Tool",
+        "team_id": "446ccf73-9c10-4d97-89f3-c49248400412",
+        "team_alias": "Marketplace-Tool",
         "kind": "tool"
       }
     },
@@ -933,6 +949,22 @@
       }
     },
     {
+      "department": "Tech & Product - Marketplace",
+      "non_tool_team_id": "bb291389-d9af-4b3b-bce4-4c1c1aafe415",
+      "non_tool_team_alias": "Tech & Product - Marketplace",
+      "review_state": "approved",
+      "approved": true,
+      "proposed_tool_team": null,
+      "candidate_tool_teams": [],
+      "basis": "Operator created Marketplace-Tool and moved Marketplace keys into it on 2026-11-24",
+      "on_unapproved_or_unmapped": "on_hold_then_ticket_note_mapping_or_explicit_tool_team_creation",
+      "approved_tool_team": {
+        "team_id": "446ccf73-9c10-4d97-89f3-c49248400412",
+        "team_alias": "Marketplace-Tool",
+        "kind": "tool"
+      }
+    },
+    {
       "department": "Tech & Product - One",
       "non_tool_team_id": "8039a451-3acd-4bf1-8f81-c221baeb81d5",
       "non_tool_team_alias": "Tech & Product - One",
@@ -1024,7 +1056,7 @@
       "kind": "tool"
     }
   ],
-  "approved_mapping_count": 30,
+  "approved_mapping_count": 32,
   "manual_only_access_upgrade_teams": [
     {
       "team_id": "1f9c9714-5072-40c6-9b81-f6d44f23384a",
