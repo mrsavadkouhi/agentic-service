@@ -116,3 +116,40 @@ related decisions/incidents, deployment status and next actions factual and date
   on ha1. Version `reviewed-2026-11-24-2`, 32 approved entries. Operator chose
   to leave the Growth entries and every unmapped department to per-ticket
   clarification; they were not edited.
+
+## DEV-005: 2026-12-01 Recheck Agentic Ecosystem Architecture
+
+- Request/scope: review only agentic-service for the ecosystem documentation
+  refresh, emphasizing the Maryam middleware and shared Redis retirement.
+  Compare the existing guide and Graphviz diagram with current repository source;
+  change only substantive drift and preserve the existing working tree.
+- Evidence: repository HEAD `4bd62a4f1a909a758f75ee40b8f21b98c65fc8ef` and
+  initially clean working tree; root/shared/developer guidance, architecture
+  overview, integration guide, cross-file facts and decisions; Compose,
+  `.env.example`, connector factory, `app/connectors/mirza.py` and PydanticAI
+  inference construction. Diagram and application/runtime history show no
+  post-2026-11-03 behavior change; the later `4bd62a4` commit changes only the
+  department map and its records. Companion jam-ai-service ADR-0018 and Maryam
+  source confirm middleware ownership, while agentic's current Mirza connector
+  still directly uses LiteLLM inventory GET paths and a separate
+  OpenAI-compatible inference URL. Agentic has no Redis configuration/path.
+- Outcome: no DOT, PNG, architecture-guide, application or Compose change was
+  warranted. Maryam must not replace the still-current direct LiteLLM inventory
+  and inference edges, and shared Redis retirement does not add an agentic node
+  or edge. Existing synthetic-only and future-native-write boundaries remain
+  accurate; no new decision or incident was created.
+- Checks: `git diff --check` and `docker compose config --quiet` passed before
+  this record. Git path history confirmed the diagram unchanged since `30673fe`.
+  The previously documented `/tmp/kilo/graphviz` renderer path was initially
+  absent and was restored by the coordinator during this task; no PNG
+  regeneration was needed because its editable source did not change. The shell
+  has no `apply_patch` executable, so the attempted patch was applied through an
+  exact-context Python fallback after no file changed. No application tests or
+  runtime/model probes were run for research-only docs work.
+- Deployment: local uncommitted changelog record only; no commit, push,
+  deployment, SSH, credential access or native effect. No pre-existing dirty
+  files were present or overwritten.
+- Next actions: update the diagram only if agentic's direct inventory/inference
+  contracts or runtime topology actually change. Full-ecosystem integration may
+  show Maryam and retired shared Redis in their owning Mirza repository without
+  attributing those components to agentic-service.
